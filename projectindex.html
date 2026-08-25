@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baxtiyor Bilalov | Professional Soatsozlik Xizmati</title>
+    <style>
+        /* --- PREMIUM FONTS & VARIABLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --bg-dark: #0B0B0D;
+            --bg-cards: rgba(22, 22, 26, 0.65);
+            --gold-primary: #D4AF37;
+            --gold-glow: rgba(212, 175, 55, 0.15);
+            --text-light: #F5F5F7;
+            --text-muted: #A0A0A5;
+            --border-glass: rgba(255, 255, 255, 0.05);
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- CUSTOM SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-primary);
+        }
+
+        /* --- PRELOADER ANIMATION --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loader-clock {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--gold-primary);
+            border-radius: 50%;
+            position: relative;
+        }
+        .loader-clock::after, .loader-clock::before {
+            content: '';
+            position: absolute;
+            background: var(--gold-primary);
+            transform-origin: bottom center;
+            bottom: 50%;
+            left: calc(50% - 1px);
+            border-radius: 1px;
+        }
+        .loader-clock::after {
+            width: 2px;
+            height: 20px;
+            animation: spin 2s linear infinite;
+        }
+        .loader-clock::before {
+            width: 2px;
+            height: 15px;
+            animation: spin 12s linear infinite;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- REUSABLE UTILITIES --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .gold-text {
+            color: var(--gold-primary);
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- SCROLL REVEAL EFFECT --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 11, 13, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(11, 11, 13, 0.95);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--gold-primary);
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--gold-primary);
+        }
+        .nav-toggle {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
+        }
+        .hero-content {
+            max-width: 750px;
+        }
+        .hero-tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold-primary);
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+        }
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            font-weight: 300;
+        }
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            letter-spacing: 0.5px;
+        }
+        .btn-primary {
+            background: var(--gold-primary);
+            color: #000;
+            border: 1px solid var(--gold-primary);
+            box-shadow: 0 4px 20px var(--gold-glow);
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(212, 175, 55, 0.3);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border-glass);
+            backdrop-filter: blur(5px);
+        }
+        .btn-secondary:hover {
+            border-color: var(--gold-primary);
+            background: rgba(255, 255, 255, 0.02);
+            transform: translateY(-2px);
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            padding: 140px 0;
+            border-top: 1px solid var(--border-glass);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .about-image-side {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .luxury-visual {
+            width: 100%;
+            max-width: 440px;
+            height: 440px;
+            border: 1px solid var(--border-glass);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle, rgba(22, 22, 26, 0.4) 0%, transparent 70%);
+        }
+        .luxury-visual::before {
+            content: '';
+            width: 80%;
+            height: 80%;
+            border: 1px dashed rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            position: absolute;
+            animation: spin 40s linear infinite;
+        }
+        .luxury-visual-inner {
+            width: 60%;
+            height: 60%;
+            border: 1px solid var(--gold-primary);
+            opacity: 0.15;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .experience-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(18, 18, 22, 0.85);
+            border: 1px solid var(--gold-primary);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .exp-num {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--gold-primary);
+            line-height: 1;
+            font-weight: 600;
+        }
+        .exp-text {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .about-text h3 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* --- SERVICES SECTION --- */
+        #services {
+            padding: 140px 0;
+            background: linear-gradient(180deg, transparent, rgba(22,22,26,0.2) 50%, transparent);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--bg-cards);
+            border: 1px solid var(--border-glass);
+            padding: 40px 30px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(212,175,55,0.03), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .service-card:hover::before {
+            transform: translateX(100%);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 24px;
+            color: var(--gold-primary);
+        }
+        .service-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        #why-choose-us {
+            padding: 140px 0;
+            border-top: 1px solid var(--border-glass);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .feature-item {
+            display: flex;
+            gap: 20px;
+        }
+        .feature-icon-wrapper {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            width: 56px;
+            height: 56px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            color: var(--gold-primary);
+            transition: all 0.3s;
+        }
+        .feature-item:hover .feature-icon-wrapper {
+            background: var(--gold-glow);
+            border-color: var(--gold-primary);
+        }
+        .feature-info h4 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .feature-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* --- STATISTICS SECTION --- */
+        #stats {
+            padding: 100px 0;
+            background: rgba(18, 18, 22, 0.6);
+            border-top: 1px solid var(--border-glass);
+            border-bottom: 1px solid var(--border-glass);
+            backdrop-filter: blur(10px);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 30px;
+        }
+        .stat-box h2 {
+            font-family: var(--font-serif);
+            font-size: 3.8rem;
+            color: var(--gold-primary);
+            font-weight: 500;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+        .stat-box p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        /* --- CONTACT SECTION --- */
+        #contact {
+            padding: 140px 0;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+        }
+        .contact-details h3 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+        .contact-p {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        .contact-info-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+        }
+        .contact-info-item svg {
+            width: 24px;
+            height: 24px;
+            color: var(--gold-primary);
+        }
+        .quick-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            border: 1px solid #25D366;
+        }
+        .btn-whatsapp:hover {
+            background: transparent;
+            color: #25D366;
+            transform: translateY(-2px);
+        }
+        
+        /* Premium Form */
+        .contact-form {
+            background: var(--bg-cards);
+            border: 1px solid var(--border-glass);
+            padding: 48px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .form-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            padding: 14px 18px;
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-glass);
+            background: #08080A;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3.5rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+            .about-image-side { order: -1; }
+            .section-title { font-size: 2.3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: #0E0E12;
+                flex-direction: column;
+                padding: 100px 40px;
+                transition: right 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                border-left: 1px solid var(--border-glass);
+            }
+            .nav-menu.open {
+                right: 0;
+            }
+            .nav-toggle {
+                display: block;
+                z-index: 1001;
+            }
+            .nav-toggle svg {
+                width: 28px;
+                height: 28px;
+                fill: none;
+                stroke: var(--text-light);
+                stroke-width: 2;
+            }
+            .hero-title { font-size: 2.8rem; }
+            .stats-grid { grid-template-columns: 1fr; gap: 40px; }
+            .contact-form { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-clock"></div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">B.<span>Bilalov</span></a>
+            <button class="nav-toggle" id="menu-btn" aria-label="Menu">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link active">Asosiy</a></li>
+                <li><a href="#about" class="nav-link">Biz haqimizda</a></li>
+                <li><a href="#services" class="nav-link">Xizmatlar</a></li>
+                <li><a href="#why-choose-us" class="nav-link">Afzalliklar</a></li>
+                <li><a href="#contact" class="nav-link">Bog'lanish</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="hero-tagline">Yuqori darajadagi soatsozlik san'ati</span>
+                <h1 class="hero-title">Vaqt o'tadi, <br>lekin <span class="gold-text">mukammallik</span> qoladi</h1>
+                <p class="hero-desc">Professional soat ustasi Baxtiyor Bilalovdan lyuks va mexanik soatlarni ta'mirlash hamda restavratsiya qilish bo'yicha oliy toifali premium xizmatlar.</p>
+                <div class="btn-group">
+                    <a href="tel:+998944140056" class="btn btn-primary">Qo'ng'iroq qilish</a>
+                    <a href="#contact" class="btn btn-secondary">Bog'lanish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-side reveal">
+                    <div class="luxury-visual">
+                        <div class="luxury-visual-inner"></div>
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="url(#gold-gradient)" stroke-width="0.75" style="opacity: 0.8;">
+                            <defs>
+                                <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#D4AF37" />
+                                    <stop offset="100%" stop-color="#AA7C11" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="experience-badge">
+                        <div class="exp-num" data-target="10">0</div>
+                        <div class="exp-text">Yillik Tajriba</div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <span class="hero-tagline" style="margin-bottom: 12px;">Usta haqida</span>
+                    <h3>Sizning ishonchingiz — bizning oliy majburiyatimiz</h3>
+                    <p>Men, Baxtiyor Bilalov, ko'p yillik tajribaga ega professional soatsozman. Har bir soatga shunchaki mexanizm emas, balki san'at asari sifatida yondashaman. Shveytsariya va boshqa jahon brendlarining eng murakkab mexanik va elektron soatlarini yuqori aniqlikda sozlash mening asosiy mutaxassisligimdir.</p>
+                    <p>Halollik, shaffoflik va yuksak mahorat prinsiplari asosida har bir mijozga premium darajadagi xizmatni hamda bajarilgan ishlarga kafolatni taqdim etaman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Premium Xizmatlar</h2>
+            <p class="section-subtitle">Sizning vaqtingiz uchun professional yechimlar</p>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2"></path>
+                    </svg>
+                    <h4>Soatlarni ta'mirlash</h4>
+                    <p>Har qanday murakkablikdagi mexanik va kvarts soatlarni yuqori aniqlikdagi uskunalar yordamida qayta tiklash.</p>
+                </div>
+                <div class="service-card reveal">
+                    <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                        <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <h4>Soatlarni sotish</h4>
+                    <p>Asl va sifatli, tekshirilgan premium soatlar kolleksiyasini rasmiy kafolat bilan xarid qiling.</p>
+                </div>
+                <div class="service-card reveal">
+                    <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                        <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <h4>Soatlarni sotib olish</h4>
+                    <p>Sizning eski yoki eksklyuziv soatlaringizni bozor qiymatida adolatli baholash va naqd pulga sotib olish.</p>
+                </div>
+                <div class="service-card reveal">
+                    <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <h4>Batareyani almashtirish</h4>
+                    <p>Shveytsariya va Yaponiya brendlariga tegishli uzoq muddat chidaydigan sifatli batareyalarni o'rnatish.</p>
+                </div>
+                <div class="service-card reveal">
+                    <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                        <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <h4>Mexanik va elektron tuzatish</h4>
+                    <p>Murakkab xronograflar va har qanday elektron soat tizimlarini professional darajada kalibrlash.</p>
+                </div>
+                <div class="service-card reveal">
+                    <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                        <path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                    <h4>Tozalash va parvarishlash</h4>
+                    <p>Ultratovushli tozalash, korpus va kamarni sayqallash (polirovka) orqali soatga yangi ko'rinish berish.</p>
+                </div>
+                <div class="service-card reveal">
+                    <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                    <h4>Diagnostika qilish</h4>
+                    <p>Eski va yangi mexanizmlarning aniqligini, suv o'tkazmasligini maxsus uskunalar yordamida tekshirish.</p>
+                </div>
+                <div class="service-card reveal">
+                    <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                        <path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                    </svg>
+                    <h4>Premium xizmat</h4>
+                    <p>Alohida yondashuv va qadrli mijozlarimiz uchun tezkor, yuqori sifatli va eksklyuziv servis xizmati.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section id="why-choose-us">
+        <div class="container">
+            <h2 class="section-title">Nega Aynan Biz?</h2>
+            <p class="section-subtitle">Mukammal sifat va yuksak ishonch tamoyillari</p>
+            
+            <div class="features-grid">
+                <div class="feature-item reveal">
+                    <div class="feature-icon-wrapper">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Ishonchli xizmat</h4>
+                        <p>Bizga topshirilgan har bir soat xavfsiz va ehtiyotkorlik bilan eng yuqori darajada muomala ko'radi.</p>
+                    </div>
+                </div>
+                <div class="feature-item reveal">
+                    <div class="feature-icon-wrapper">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Tezkor ta'mirlash</h4>
+                        <p>Sizning qadrli vaqtingizni tejash maqsadida diagnostika va ta'mirlash ishlarini belgilangan muddatda bajaramiz.</p>
+                    </div>
+                </div>
+                <div class="feature-item reveal">
+                    <div class="feature-icon-wrapper">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Hamyonbop narxlar</h4>
+                        <p>Premium sifatdagi xizmatlarni adolatli va sizga ma'qul keladigan optimal narxlarda taklif etamiz.</p>
+                    </div>
+                </div>
+                <div class="feature-item reveal">
+                    <div class="feature-icon-wrapper">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Professional tajriba</h4>
+                        <p>Yillar davomida to'plangan bilim va ko'nikmalarimiz eng murakkab nosozliklarni ham bartaraf etishga imkon beradi.</p>
+                    </div>
+                </div>
+                <div class="feature-item reveal">
+                    <div class="feature-icon-wrapper">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Sifat kafolati</h4>
+                        <p>Bajarilgan bako'ra barcha ta'mirlash ishlariga va o'rnatilgan ehtiyot qismlarga rasmiy kafolat taqdim etiladi.</p>
+                    </div>
+                </div>
+                <div class="feature-item reveal">
+                    <div class="feature-icon-wrapper">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 10h4.757a1 1 0 00.707-1.707l-5.414-5.414a1 1 0 00-1.414 0L7.222 8.293A1 1 0 007.93 10H13m-9 3h16M3 21h18"></path></svg>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Mijozlar ishonchi</h4>
+                        <p>Biz uchun eng muhim natija — soati soz bo'lgan va yuzida tabassum bilan qaytgan mamnun mijozlarimizdir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS SECTION -->
+    <section id="stats">
+        <div class="container stats-grid">
+            <div class="stat-box">
+                <h2><span class="counter" data-target="1000">0</span>+</h2>
+                <p>Ta'mirlangan soatlar</p>
+            </div>
+            <div class="stat-box">
+                <h2><span class="counter" data-target="500">0</span>+</h2>
+                <p>Mamnun mijoz</p>
+            </div>
+            <div class="stat-box">
+                <h2><span class="counter" data-target="10">0</span>+</h2>
+                <p>Yillik tajriba</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-details reveal">
+                    <span class="hero-tagline" style="margin-bottom: 12px;">Aloqa o'rnatish</span>
+                    <h3>Sizni kutamiz</h3>
+                    <p class="contact-p">Soatingizda muammo bormi yoki maslahat kerakmi? Istalgan vaqtda bog'laning yoki xizmat ko'rsatish ustaxonamizga tashrif buyuring.</p>
+                    
+                    <ul class="contact-info-list">
+                        <li class="contact-info-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            <span><strong>Baxtiyor Bilalov</strong> (Professional Usta)</span>
+                        </li>
+                        <li class="contact-info-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.72l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.72.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <a href="tel:+998944140056" style="color: inherit; text-decoration: none;">+998 94 414 00 56</a>
+                        </li>
+                    </ul>
+
+                    <div class="quick-actions">
+                        <a href="tel:+998944140056" class="btn btn-primary">Qo'ng'iroq qilish</a>
+                        <a href="https://wa.me/998944140056" target="_blank" class="btn btn-whatsapp">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.66.986 3.288 1.498 4.86 1.499 5.424 0 9.835-4.407 9.838-9.837.001-2.63-1.019-5.101-2.873-6.958C16.56 1.897 14.09 .876 11.46.876 6.037.876 1.625 5.287 1.622 10.72c-.001 1.686.449 3.327 1.3 4.787l-.999 3.648 3.724-.977z"></path></svg>
+                            WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form-side reveal">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label">Sizning ismingiz</label>
+                            <input type="text" class="form-control" placeholder="Ismingizni kiriting" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Telefon raqamingiz</label>
+                            <input type="tel" class="form-control" value="+998 " required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Xabar yoki Soat Muammosi</label>
+                            <textarea class="form-control" placeholder="Soatingiz haqida qisqacha ma'lumot bering..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Xabarni yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-container">
+            <a href="#" class="logo">B.<span>Bilalov</span></a>
+            <p class="copyright">&copy; 2026 Baxtiyor Bilalov. Barcha huquqlar himoyalangan. Oliy darajadagi soatsozlik xizmati.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // --- 1. PRELOADER REMOVAL ---
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.visibility = 'hidden';
+                document.querySelector('#hero .reveal').classList.add('active');
+            }, 800);
+        });
+
+        // --- 2. MOBILE MENU TOGGLE ---
+        const menuBtn = document.getElementById('menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+            });
+        });
+
+        // --- 3. SCROLL EFFECTS & ACTIVE LINKS ---
+        const header = document.getElementById('header');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const reveals = document.querySelectorAll('.reveal');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const scrollY = window.pageYOffset;
+
+            if (scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+            
+            handleCounters();
+        });
+
+        // --- 4. ANIMATED COUNTERS ---
+        let countersStarted = false;
+        function handleCounters() {
+            const statsSection = document.getElementById('stats');
+            const position = statsSection.getBoundingClientRect();
+            
+            if(position.top < window.innerHeight && position.bottom >= 0 && !countersStarted) {
+                countersStarted = true;
+                const counters = document.querySelectorAll('.counter, .exp-num');
+                
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const stepTime = Math.max(Math.floor(duration / target), 10);
+                    let startTime = null;
+
+                    function animateCount(timestamp) {
+                        if (!startTime) startTime = timestamp;
+                        const progress = timestamp - startTime;
+                        const currentCount = Math.min(Math.floor((progress / duration) * target), target);
+                        
+                        counter.innerText = currentCount;
+                        
+                        if (currentCount < target) {
+                            requestAnimationFrame(animateCount);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    }
+                    requestAnimationFrame(animateCount);
+                });
+            }
+        }
+
+        // --- 5. TELEGRAM BOT INTEGRATION ---
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = this.querySelectorAll('.form-control')[0].value;
+            const phone = this.querySelectorAll('.form-control')[1].value;
+            const message = this.querySelectorAll('.form-control')[2].value;
+
+            // Avtomatik sozlangan ma'lumotlar
+            const telegramBotToken = '8452714185:AAGCHw6GcDj4VAo2lP6TZNNG0oHcELDA0o8'; 
+            const telegramChatId = '7761837530'; // <-- SHU YERGA @userinfobot bergan raqamni yozing
+
+            const fullText = `🔔 YANGI MUROJAAT!\n\n` +
+                             `👤 Mijoz: ${name}\n` +
+                             `📞 Telefon: ${phone}\n` +
+                             `💬 Muammo/Xabar: ${message}`;
+
+            fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: telegramChatId,
+                    text: fullText
+                })
+            })
+            .then(response => {
+                if(response.ok) {
+                    alert('Xabaringiz usta Baxtiyor Bilalovga muvaffaqiyatli yetkazildi! Tez orada aloqaga chiqamiz.');
+                    this.reset();
+                } else {
+                    alert('Xatolik yuz berdi. Iltimos, ma\'lumotlarni qayta tekshiring yoki to\'g\'ridan-to\'g\'ri qo\'ng\'iroq qiling.');
+                }
+            })
+            .catch(error => {
+                alert('Internet aloqasida xatolik yuz berdi.');
+            });
+        });
+    </script>
+</body>
+</html>
